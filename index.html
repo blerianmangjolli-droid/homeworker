@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<title>Homeworker</title>
+<meta name="claude:search" content="Homeworker is een huiswerk-AI voor in het Nederlands en alle Europese talen. Foto’s van opgaven, uitleg met betrouwbare bronnen, voorlezen met mannen- of vrouwenstem, accounts met verificatiecode, studiegroepen tot 10 personen met chat en een abonnement voor premium of groepen. Prototype.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{--bg:#f4f1ff;--card:#fff;--text:#1f1b3a;--muted:#6a6590;--p:#6c4cf1;--p2:#ff6bb5;--border:#e3defb;--warn:#fff4d6;--warnt:#6b4e00;--err:#d6336c;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#14112a;--card:#1e1a3a;--text:#efecff;--muted:#a49fcc;--p:#9a85ff;--p2:#ff7ec0;--border:#322c5c;--warn:#3a2f10;--warnt:#ffd978;--err:#ff8fb3}}
+:root[data-theme="dark"]{--bg:#14112a;--card:#1e1a3a;--text:#efecff;--muted:#a49fcc;--p:#9a85ff;--p2:#ff7ec0;--border:#322c5c;--warn:#3a2f10;--warnt:#ffd978;--err:#ff8fb3}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+.hero{background:linear-gradient(135deg,var(--p),var(--p2));color:#fff;padding:22px 16px 56px;text-align:center}
+.top{max-width:760px;margin:0 auto 10px;display:flex;justify-content:flex-end;gap:8px;align-items:center;font-size:.9rem}
+.pill{background:rgba(255,255,255,.22);border-radius:99px;padding:5px 12px;font-weight:600}
+.top button{background:#fff;color:#4b32c4;border:0;border-radius:99px;padding:6px 14px;font:inherit;font-weight:700;cursor:pointer}
+.hero h1{margin:0;font-size:2.1rem}.hero p{margin:4px 0 0}
+main{max-width:760px;margin:-34px auto 0;padding:0 14px 40px}
+.tabs{display:flex;gap:8px;margin-bottom:12px}
+.tabs button{flex:1;padding:11px;border-radius:14px;border:1px solid var(--border);background:var(--card);color:var(--text);font:inherit;font-weight:800;cursor:pointer}
+.tabs button.on{background:linear-gradient(135deg,var(--p),var(--p2));color:#fff;border:0}
+.card{background:var(--card);border:1px solid var(--border);border-radius:20px;padding:18px;margin-bottom:16px;box-shadow:0 8px 24px rgba(80,60,180,.08)}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media(max-width:520px){.grid{grid-template-columns:1fr}}
+label{font-weight:700;display:block;margin:10px 0 6px}
+select,textarea,input{width:100%;font:inherit;color:var(--text);background:var(--bg);border:1px solid var(--border);border-radius:12px;padding:10px}
+textarea{min-height:80px;resize:vertical}
+.drop{border:2px dashed var(--p);border-radius:16px;padding:22px;text-align:center;cursor:pointer;color:var(--muted);margin-top:12px;background:var(--bg)}
+.drop b{display:block;font-size:2rem}
+.thumbs{display:grid;grid-template-columns:repeat(auto-fill,minmax(84px,1fr));gap:10px;margin-top:12px}
+.thumb{position:relative;aspect-ratio:1;border-radius:12px;overflow:hidden;border:1px solid var(--border)}
+.thumb img{width:100%;height:100%;object-fit:cover;display:block}
+.thumb button{position:absolute;top:4px;right:4px;width:26px;height:26px;border-radius:50%;border:0;background:rgba(0,0,0,.65);color:#fff;cursor:pointer}
+.meter{height:10px;background:var(--bg);border-radius:9px;overflow:hidden;margin-top:8px;border:1px solid var(--border)}
+.meter i{display:block;height:100%;background:linear-gradient(90deg,var(--p),var(--p2));width:0}
+.small{font-size:.88rem;color:var(--muted)}
+.btn{border:0;border-radius:14px;padding:11px 16px;font:inherit;font-weight:800;cursor:pointer;background:linear-gradient(135deg,var(--p),var(--p2));color:#fff}
+.btn.ghost{background:var(--bg);color:var(--text);border:1px solid var(--border)}
+.btn.full{width:100%;margin-top:14px}
+.btn:disabled{opacity:.5;cursor:not-allowed}
+.msg{margin-top:10px;padding:10px 12px;border-radius:12px;font-weight:600;background:var(--warn);color:var(--warnt)}
+.err{color:var(--err);font-weight:700;margin-top:10px}
+#answer{white-space:pre-wrap;word-wrap:break-word}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.row select{width:auto}
+.sources{margin-top:14px;padding-top:12px;border-top:1px solid var(--border);font-size:.92rem}
+.sources a{color:var(--p);word-break:break-all}
+.plans{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+@media(max-width:700px){.plans{grid-template-columns:1fr 1fr}}
+.plan{border:2px solid var(--border);border-radius:16px;padding:12px;text-align:center}
+.plan.pro{border-color:var(--p2)}.plan h3{margin:0}.plan .pr{font-size:1.3rem;font-weight:800}
+.chat{max-height:300px;overflow:auto;border:1px solid var(--border);border-radius:14px;padding:10px;background:var(--bg);margin:10px 0}
+.m{margin-bottom:8px;white-space:pre-wrap;word-wrap:break-word}.m b{color:var(--p)}
+.glist button{display:block;width:100%;text-align:left;margin-bottom:6px}
+dialog{border:0;border-radius:20px;padding:22px;max-width:420px;width:calc(100% - 28px);background:var(--card);color:var(--text)}
+dialog::backdrop{background:rgba(10,5,40,.55)}
+.hidden{display:none}
+.notice{background:var(--warn);color:var(--warnt);border-radius:14px;padding:10px 12px;font-size:.9rem;margin-bottom:10px}
+</style>
+</head>
+<body>
+<div class="hero">
+  <div class="top"><span class="pill" id="tier">Gast</span><button id="acctBtn" type="button">Inloggen</button></div>
+  <h1>🎒 Homeworker</h1><p>Huiswerk samen met je vrienden, met een slimme AI.</p>
+</div>
+<main>
+  <div class="tabs"><button id="t1" class="on" type="button">📸 Huiswerk</button><button id="t2" type="button">👥 Groepen</button></div>
+
+  <section id="v1">
+    <div class="card">
+      <div class="grid">
+        <div><label for="lang" style="margin-top:0">Taal (uitleg en stem)</label><select id="lang"></select></div>
+        <div><label for="level" style="margin-top:0">Niveau</label><select id="level"><option>Basisschool</option><option>Middelbaar, eerste graad</option><option selected>Middelbaar, tweede graad</option><option>Middelbaar, derde graad</option><option>Hoger onderwijs</option></select></div>
+      </div>
+      <div class="drop" id="drop" tabindex="0" role="button"><b>📸</b>Tik of sleep je foto’s hierheen</div>
+      <input type="file" id="file" accept="image/*" multiple class="hidden">
+      <div class="thumbs" id="thumbs"></div>
+      <div class="small" id="count" style="margin-top:8px"></div>
+      <div class="meter"><i id="bar"></i></div><div class="small" id="daily"></div>
+      <label for="q">Extra vraag (optioneel)</label>
+      <textarea id="q" placeholder="Bijvoorbeeld: ik snap oefening 3 niet."></textarea>
+      <div class="msg hidden" id="upsell"></div>
+      <button class="btn full" id="go" type="button" disabled>✨ Help me met mijn huiswerk</button>
+      <div class="err hidden" id="err"></div>
+    </div>
+    <div class="card hidden" id="out">
+      <div class="row" style="margin-bottom:12px;padding-bottom:12px;border-bottom:1px solid var(--border)">
+        <b>🔊</b><select id="vsel" aria-label="Stem"><option value="f">Vrouwenstem</option><option value="m">Mannenstem</option></select>
+        <button class="btn ghost" id="speak" type="button">▶ Lees voor</button><button class="btn ghost" id="stop" type="button">⏹ Stop</button>
+        <select id="shareG" aria-label="Groep" class="hidden"></select><button class="btn ghost hidden" id="share" type="button">📤 Deel in groep</button>
+      </div>
+      <div id="answer" aria-live="polite"></div>
+      <div class="sources hidden" id="src"><strong>Bronnen</strong><ul id="srcList"></ul></div>
+    </div>
+    <div class="card">
+      <h2 style="margin-top:0">Kies je plan</h2>
+      <div class="plans">
+        <div class="plan"><h3>Gast</h3><div class="pr">Gratis</div><p class="small">5 foto’s per dag</p></div>
+        <div class="plan"><h3>Account</h3><div class="pr">Gratis</div><p class="small">10 foto’s per dag, groepen</p></div>
+        <div class="plan pro"><h3>Premium ⭐</h3><div class="pr">€1,00<span class="small">/maand</span></div><p class="small">Onbeperkt</p><button class="btn" id="p3" type="button">Kiezen</button></div>
+        <div class="plan pro"><h3>Groep 👥</h3><div class="pr">€6,99<span class="small">/maand</span></div><p class="small">Onbeperkt voor de hele groep (max. 10)</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="v2" class="hidden">
+    <div class="card" id="gLogin"><b>Log in of maak een account om groepen te gebruiken.</b><br><button class="btn full" id="gLog" type="button">Inloggen / account maken</button></div>
+    <div id="gMain" class="hidden">
+      <div class="card">
+        <div class="row"><input id="gName" placeholder="Groepsnaam" style="flex:1;min-width:140px" maxlength="40"><button class="btn" id="gNew" type="button">Groep maken</button></div>
+        <div class="err hidden" id="gErr"></div>
+        <div class="glist" id="gList" style="margin-top:12px"></div>
+      </div>
+      <div class="card hidden" id="gView">
+        <h2 id="gTitle" style="margin-top:0"></h2>
+        <div class="small" id="gMem"></div>
+        <div class="row" style="margin-top:10px"><input id="gMail" type="email" placeholder="E-mail van vriend (met account)" style="flex:1;min-width:160px"><button class="btn ghost" id="gAdd" type="button">➕ Toevoegen</button></div>
+        <div class="row" style="margin-top:8px"><button class="btn ghost" id="gPlan" type="button">Groepsabonnement €6,99 (demo)</button><button class="btn ghost" id="gLeave" type="button">🚪 Groep verlaten</button></div>
+        <div class="chat" id="chat"></div>
+        <div class="row"><input id="cMsg" placeholder="Schrijf een bericht…" style="flex:1;min-width:160px" maxlength="500"><button class="btn" id="cSend" type="button">Verstuur</button></div>
+        <div class="small" id="cNote"></div>
+      </div>
+    </div>
+  </section>
+
+  <div class="notice">⚠️ <b>Prototype.</b> Accounts, groepen en chats staan nu alleen op dit toestel. Er worden geen e-mails verstuurd en er kan nog niet echt betaald worden. Geen AI is perfect: controleer belangrijke antwoorden met je leerkracht.</div>
+</main>
+
+<dialog id="dAuth">
+  <h2 style="margin-top:0" id="aTitle">Inloggen</h2>
+  <div id="aForm">
+    <label for="aMail" style="margin-top:0">E-mailadres</label><input id="aMail" type="email" autocomplete="email">
+    <label for="aPw">Wachtwoord (min. 8 tekens)</label><input id="aPw" type="password" autocomplete="current-password">
+    <div id="aPw2w" class="hidden"><label for="aPw2">Bevestig wachtwoord</label><input id="aPw2" type="password" autocomplete="new-password"></div>
+  </div>
+  <div id="aCode" class="hidden">
+    <p class="msg" id="aDemo"></p>
+    <label for="aDigits">Verificatiecode (5 cijfers)</label><input id="aDigits" inputmode="numeric" maxlength="5" autocomplete="one-time-code">
+  </div>
+  <div class="err hidden" id="aErr"></div>
+  <div class="row" style="margin-top:14px"><button class="btn" id="aOk" type="button">Inloggen</button><button class="btn ghost" id="aSwitch" type="button">Nieuw account</button><button class="btn ghost" id="aNo" type="button">Sluiten</button></div>
+  <button class="btn ghost full hidden" id="aOut" type="button">Uitloggen</button>
+</dialog>
+<dialog id="dPro">
+  <h2 style="margin-top:0">Premium ⭐ €1,00 per maand</h2>
+  <p class="msg">De betaalkoppeling is nog niet actief, dus echt betalen kan nog niet.</p>
+  <div class="row"><button class="btn ghost" id="demo" type="button">Test Premium (demo)</button><button class="btn ghost" id="proOff" type="button">Premium stoppen</button><button class="btn ghost" id="proNo" type="button">Sluiten</button></div>
+</dialog>
+
+<script>
+(function(){
+var $=function(i){return document.getElementById(i)};
+var LANGS=[["nl","Nederlands","nl-BE"],["en","English","en-GB"],["fr","Français","fr-FR"],["de","Deutsch","de-DE"],["es","Español","es-ES"],["it","Italiano","it-IT"],["pt","Português","pt-PT"],["sq","Shqip","sq-AL"],["hy","Հայերեն","hy-AM"],["eu","Euskara","eu-ES"],["be","Беларуская","be-BY"],["bs","Bosanski","bs-BA"],["bg","Български","bg-BG"],["ca","Català","ca-ES"],["hr","Hrvatski","hr-HR"],["cs","Čeština","cs-CZ"],["da","Dansk","da-DK"],["et","Eesti","et-EE"],["fi","Suomi","fi-FI"],["gl","Galego","gl-ES"],["ka","ქართული","ka-GE"],["el","Ελληνικά","el-GR"],["hu","Magyar","hu-HU"],["is","Íslenska","is-IS"],["ga","Gaeilge","ga-IE"],["lv","Latviešu","lv-LV"],["lt","Lietuvių","lt-LT"],["lb","Lëtzebuergesch","lb-LU"],["mk","Македонски","mk-MK"],["mt","Malti","mt-MT"],["no","Norsk","nb-NO"],["pl","Polski","pl-PL"],["ro","Română","ro-RO"],["ru","Русский","ru-RU"],["sr","Српски","sr-RS"],["sk","Slovenčina","sk-SK"],["sl","Slovenščina","sl-SI"],["sv","Svenska","sv-SE"],["tr","Türkçe","tr-TR"],["uk","Українська","uk-UA"],["cy","Cymraeg","cy-GB"]];
+LANGS.forEach(function(l,i){var o=document.createElement("option");o.value=i;o.textContent=l[1];$("lang").appendChild(o)});
+
+function ld(k,d){try{return JSON.parse(localStorage.getItem(k)||"null")||d}catch(e){return d}}
+function sv(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}
+var users=ld("hw_users",{}),groups=ld("hw_groups",[]),use=ld("hw_use",{}),me=ld("hw_me",null),cur=null;
+var files=[],sample=null,limits=null,busy=false,pending=null,mode="login";
+function today(){var d=new Date();return d.getFullYear()+"-"+(d.getMonth()+1)+"-"+d.getDate()}
+function myGroups(){return me?groups.filter(function(g){return g.members.indexOf(me)>-1}):[]}
+function isPrem(){return me&&(users[me]&&users[me].premium||myGroups().some(function(g){return g.plan}))}
+function lim(){return isPrem()?Infinity:(me?10:5)}
+function key(){return me||"guest"}
+function used(){var u=use[key()];return u&&u.d===today()?u.n:0}
+function room(){return isPrem()?10:Math.max(0,lim()-used())}
+async function hash(s,salt){try{var b=await crypto.subtle.digest("SHA-256",new TextEncoder().encode(salt+s));return Array.from(new Uint8Array(b)).map(function(x){return x.toString(16).padStart(2,"0")}).join("")}catch(e){return salt+s.length}}
+function rnd(n){var a=new Uint8Array(n);crypto.getRandomValues(a);return Array.from(a).map(function(x){return x.toString(16).padStart(2,"0")}).join("")}
+
+function ui(){
+  $("tier").textContent=isPrem()?"⭐ Premium":(me?"👤 "+me:"Gast");
+  $("acctBtn").textContent=me?"Account":"Inloggen";
+  $("daily").textContent=isPrem()?"Vandaag gebruikt: "+used()+" foto’s (onbeperkt)":"Vandaag gebruikt: "+used()+" van "+lim()+" foto’s";
+  $("bar").style.width=isPrem()?"8%":Math.min(100,used()/lim()*100)+"%";
+  $("count").textContent="Geselecteerd: "+files.length+(isPrem()?" (max. 10 per vraag)":" (nog "+room()+" mogelijk vandaag)");
+  $("go").disabled=busy||!sample||(!files.length&&!$("q").value.trim());
+  $("thumbs").textContent="";
+  files.forEach(function(f,i){var d=document.createElement("div");d.className="thumb";var im=document.createElement("img");im.src=f.url;im.alt="Foto "+(i+1);
+    var b=document.createElement("button");b.type="button";b.textContent="×";b.setAttribute("aria-label","Verwijder foto "+(i+1));
+    b.onclick=function(){URL.revokeObjectURL(f.url);files.splice(i,1);upsell("");ui()};d.appendChild(im);d.appendChild(b);$("thumbs").appendChild(d)});
+  var mg=myGroups();$("shareG").textContent="";
+  mg.forEach(function(g){var o=document.createElement("option");o.value=g.id;o.textContent=g.name;$("shareG").appendChild(o)});
+  $("shareG").classList.toggle("hidden",!mg.length);$("share").classList.toggle("hidden",!mg.length);
+  $("gLogin").classList.toggle("hidden",!!me);$("gMain").classList.toggle("hidden",!me);
+  drawGroups();
+}
+function showErr(m){$("err").textContent=m;$("err").classList.toggle("hidden",!m)}
+function upsell(t){$("upsell").textContent=t;$("upsell").classList.toggle("hidden",!t)}
+function nextStep(){return isPrem()?"Je kunt maximaal 10 foto’s per vraag sturen.":me?"Je 10 foto’s van vandaag zijn op. Met Premium (€1,00 per maand) stuur je onbeperkt.":"Meer dan 5 foto’s? Maak een gratis account voor 10 per dag, of kies Premium."}
+function add(list){showErr("");upsell("");Array.prototype.forEach.call(list,function(f){
+  if(!/^image\//.test(f.type)){showErr("Alleen afbeeldingen zijn toegestaan.");return}
+  if(f.size>10*1048576){showErr("Een foto is groter dan 10 MB.");return}
+  if(files.length>=room()){upsell(nextStep());return}
+  files.push({blob:f,url:URL.createObjectURL(f)})});ui()}
+$("drop").onclick=function(){$("file").click()};
+$("drop").onkeydown=function(e){if(e.key==="Enter"||e.key===" "){e.preventDefault();$("file").click()}};
+$("file").onchange=function(){add(this.files);this.value=""};
+$("drop").addEventListener("dragover",function(e){e.preventDefault()});
+$("drop").addEventListener("drop",function(e){e.preventDefault();add(e.dataTransfer.files)});
+$("q").oninput=ui;
+function tab(n){$("v1").classList.toggle("hidden",n!==1);$("v2").classList.toggle("hidden",n!==2);$("t1").classList.toggle("on",n===1);$("t2").classList.toggle("on",n===2)}
+$("t1").onclick=function(){tab(1)};$("t2").onclick=function(){tab(2)};
+
+/* Auth */
+function authMode(m){mode=m;pending=null;$("aForm").classList.remove("hidden");$("aCode").classList.add("hidden");$("aErr").classList.add("hidden");
+  $("aPw2w").classList.toggle("hidden",m!=="reg");$("aTitle").textContent=m==="reg"?"Account maken":"Inloggen";
+  $("aOk").textContent=m==="reg"?"Verstuur code":"Inloggen";$("aSwitch").textContent=m==="reg"?"Ik heb al een account":"Nieuw account";
+  $("aOut").classList.toggle("hidden",!me);$("aSwitch").classList.toggle("hidden",!!me);$("aForm").classList.toggle("hidden",!!me);$("aOk").classList.toggle("hidden",!!me)}
+function openAuth(){authMode("login");$("dAuth").showModal()}
+$("acctBtn").onclick=openAuth;$("gLog").onclick=openAuth;
+$("aSwitch").onclick=function(){authMode(mode==="reg"?"login":"reg")};
+$("aNo").onclick=function(){$("dAuth").close()};
+function aErr(m){$("aErr").textContent=m;$("aErr").classList.remove("hidden")}
+$("aOk").onclick=async function(){
+  $("aErr").classList.add("hidden");
+  if(pending){if($("aDigits").value.trim()!==pending.code){aErr("Verkeerde code. Probeer opnieuw.");return}
+    users[pending.mail]={salt:pending.salt,hash:pending.hash,premium:false};sv("hw_users",users);me=pending.mail;sv("hw_me",me);pending=null;$("dAuth").close();ui();return}
+  var m=$("aMail").value.trim().toLowerCase(),p=$("aPw").value;
+  if(!/^\S+@\S+\.\S+$/.test(m)){aErr("Vul een geldig e-mailadres in.");return}
+  if(mode==="login"){var u=users[m];if(!u||await hash(p,u.salt)!==u.hash){aErr("E-mail of wachtwoord klopt niet.");return}
+    me=m;sv("hw_me",me);$("dAuth").close();ui();return}
+  if(users[m]){aErr("Dit e-mailadres heeft al een account.");return}
+  if(p.length<8){aErr("Je wachtwoord moet minstens 8 tekens hebben.");return}
+  if(p!==$("aPw2").value){aErr("De wachtwoorden zijn niet gelijk.");return}
+  var salt=rnd(8),code=String(10000+(crypto.getRandomValues(new Uint32Array(1))[0]%90000));
+  pending={mail:m,salt:salt,hash:await hash(p,salt),code:code};
+  $("aForm").classList.add("hidden");$("aCode").classList.remove("hidden");$("aDigits").value="";
+  $("aDemo").textContent="Demo: er wordt nog geen e-mail verstuurd. Jouw code is "+code+".";$("aOk").textContent="Bevestig code";$("aSwitch").classList.add("hidden")};
+$("aOut").onclick=function(){me=null;sv("hw_me",null);cur=null;$("gView").classList.add("hidden");$("dAuth").close();ui()};
+
+/* Premium (demo) */
+$("p3").onclick=function(){$("dPro").showModal()};
+$("proNo").onclick=function(){$("dPro").close()};
+$("demo").onclick=function(){if(!me){$("dPro").close();openAuth();return}users[me].premium=true;sv("hw_users",users);$("dPro").close();upsell("");ui()};
+$("proOff").onclick=function(){if(me){users[me].premium=false;sv("hw_users",users)}$("dPro").close();ui()};
+
+/* Groepen */
+function gErr(m){$("gErr").textContent=m;$("gErr").classList.toggle("hidden",!m)}
+function drawGroups(){var l=$("gList");l.textContent="";myGroups().forEach(function(g){var b=document.createElement("button");b.type="button";b.className="btn ghost";
+  b.textContent="👥 "+g.name+" ("+g.members.length+"/10)";b.onclick=function(){cur=g.id;drawGroup()};l.appendChild(b)});drawGroup()}
+function curG(){return groups.filter(function(g){return g.id===cur&&me&&g.members.indexOf(me)>-1})[0]}
+function drawGroup(){var g=curG();$("gView").classList.toggle("hidden",!g);if(!g)return;
+  $("gTitle").textContent=g.name+(g.plan?" ⭐":"");$("gMem").textContent="Leden ("+g.members.length+"/10): "+g.members.join(", ")+". Leden kunnen alleen zichzelf uit de groep halen.";
+  var c=$("chat");c.textContent="";g.chat.forEach(function(m){var d=document.createElement("div");d.className="m";var b=document.createElement("b");b.textContent=m.f+": ";d.appendChild(b);d.appendChild(document.createTextNode(m.t));c.appendChild(d)});c.scrollTop=c.scrollHeight}
+$("gNew").onclick=function(){gErr("");var n=$("gName").value.trim();if(!n){gErr("Geef je groep een naam.");return}
+  var g={id:rnd(6),name:n,members:[me],chat:[],plan:false};groups.push(g);sv("hw_groups",groups);cur=g.id;$("gName").value="";ui()};
+$("gAdd").onclick=function(){var g=curG();if(!g)return;gErr("");var m=$("gMail").value.trim().toLowerCase();
+  if(!users[m]){gErr("Die persoon heeft nog geen account.");return}
+  if(g.members.indexOf(m)>-1){gErr("Die persoon zit al in de groep.");return}
+  if(g.members.length>=10){gErr("Een groep heeft maximaal 10 leden.");return}
+  g.members.push(m);sv("hw_groups",groups);$("gMail").value="";ui()};
+$("gLeave").onclick=function(){var g=curG();if(!g)return;g.members=g.members.filter(function(x){return x!==me});
+  if(!g.members.length)groups=groups.filter(function(x){return x!==g});sv("hw_groups",groups);cur=null;ui()};
+$("gPlan").onclick=function(){var g=curG();if(g){g.plan=true;sv("hw_groups",groups);ui()}};
+var BAD=/\b(kill yourself|ga dood|kanker|hitler|nazi|terrorist|bom maken|zelfmoord doen|ik ga je vermoorden|neuk|nigger|hoer)\b/i;
+async function ok(t){
+  if(BAD.test(t))return false;
+  if(sample){try{var r=await sample.json("Je bent een strenge moderator voor een chat van leerlingen. Beoordeel dit bericht (elke taal). Slechte bedoelingen zijn: pesten, bedreigen, haat, seksuele inhoud, zelfbeschadiging aanmoedigen, spam of oplichting, vragen om persoonlijke gegevens. Gewone schoolgesprekken, grapjes en vloeken zonder doelwit zijn toegestaan. Antwoord enkel met JSON {\"ok\":true} of {\"ok\":false}.\n\nBericht: "+JSON.stringify(t),{cache:false,modelTier:"quick"});return !(r&&r.ok===false)}catch(e){return true}}
+  return true}
+$("cSend").onclick=async function(){var g=curG(),t=$("cMsg").value.trim();if(!g||!t)return;$("cNote").textContent="Bericht wordt gecontroleerd…";$("cSend").disabled=true;
+  if(await ok(t)){g.chat.push({f:me,t:t});g.chat=g.chat.slice(-200);sv("hw_groups",groups);$("cMsg").value="";$("cNote").textContent=""}
+  else $("cNote").textContent="Dit bericht is geweigerd omdat het niet in een vriendelijke studiechat past.";
+  $("cSend").disabled=false;drawGroup()};
+$("cMsg").onkeydown=function(e){if(e.key==="Enter")$("cSend").click()};
+$("share").onclick=function(){var g=groups.filter(function(x){return x.id===$("shareG").value})[0];if(!g)return;
+  g.chat.push({f:me+" (AI-antwoord)",t:$("answer").textContent});sv("hw_groups",groups);cur=g.id;tab(2);ui()};
+
+/* Voorlezen */
+var synth=window.speechSynthesis;
+function pick(g,code){var v=synth.getVoices(),base=code.slice(0,2),c=v.filter(function(x){return x.lang.slice(0,2).toLowerCase()===base});
+  var re=g==="f"?/female|vrouw|woman|femme|mujer|frau|donna/i:/\bmale\b|\bman\b|homme|hombre|mann|uomo/i;
+  return c.filter(function(x){return re.test(x.name)})[0]||c[0]||null}
+$("speak").onclick=function(){if(!synth)return;synth.cancel();var L=LANGS[+$("lang").value],g=$("vsel").value,u=new SpeechSynthesisUtterance($("answer").textContent),v=pick(g,L[2]);
+  u.lang=L[2];if(v){u.voice=v;u.lang=v.lang}u.pitch=g==="f"?1.15:.75;u.rate=.95;synth.speak(u)};
+$("stop").onclick=function(){if(synth)synth.cancel()};
+window.addEventListener("pagehide",function(){if(synth)synth.cancel()});
+
+var RULES=["Je bent een uiterst zorgvuldige, slimme huiswerkbegeleider voor leerlingen en studenten.",
+"Nauwkeurigheid gaat boven alles. Volg deze regels strikt:",
+"1. Lees eerst alle foto’s volledig. Is iets onleesbaar of afgesneden, zeg dat en vraag een betere foto. Raad nooit.",
+"2. Los elke opgave op in duidelijke stappen. Controleer je werk daarna onafhankelijk een tweede keer (terug invullen of een andere methode). Geef pas daarna het eindantwoord.",
+"3. Verzin niets. Weet je iets niet zeker, zeg dat letterlijk en leg uit wat onzeker is.",
+"4. Gebruik voor feiten alleen zeer betrouwbare bronnen: overheids- en onderwijsinstellingen, universiteiten, wetenschappelijke tijdschriften, erkende naslagwerken en officiële handboeken of leerplannen. Geen forums, blogs, sociale media of wiki’s waar iedereen aan kan schrijven. Vermeld alleen bronnen die je echt gebruikt hebt.",
+"5. Leg uit zodat de leerling het begrijpt, passend bij het niveau, en geef kort een tip om het te onthouden.",
+"6. Schrijf gewone tekst zonder markdown, met ‘Stap 1:’, ‘Stap 2:’ en lege regels. Het moet goed voorleesbaar zijn.",
+"7. Sluit af met ‘Zekerheid:’ (hoog, gemiddeld of laag) met korte reden, en wat de leerling zelf nog kan controleren.",
+"8. Bevatten de foto’s geen huiswerk, zeg dat vriendelijk."].join("\n");
+$("go").onclick=async function(){if(busy||!sample)return;showErr("");upsell("");if(files.length>room()){upsell(nextStep());return}
+  busy=true;$("go").textContent="Bezig…";ui();var ans=$("answer");if(synth)synth.cancel();
+  $("out").classList.remove("hidden");ans.textContent="…";$("src").classList.add("hidden");$("srcList").textContent="";
+  var p=RULES+"\n\nSchrijf je volledige antwoord in deze taal: "+LANGS[+$("lang").value][1]+".\nNiveau: "+$("level").value+"\nAantal foto’s: "+files.length+"\nExtra vraag: "+($("q").value.trim()||"(geen)");
+  var o={cache:false,modelTier:"complex",onText:function(t){ans.textContent=t.text}};
+  if(files.length&&limits&&limits.images)o.images=files.map(function(f){return f.blob});
+  if(limits&&limits.webSearch)o.webSearch=true;
+  try{var r=await sample(p,o);ans.textContent=r.text;use[key()]={d:today(),n:used()+files.length};sv("hw_use",use);
+    if(r.sources&&r.sources.length){var ul=$("srcList");r.sources.forEach(function(s){if(!/^https?:\/\//.test(s.url))return;var li=document.createElement("li"),a=document.createElement("a");
+      a.href=s.url;a.target="_blank";a.rel="noopener noreferrer";a.textContent=s.title||s.url;li.appendChild(a);ul.appendChild(li)});if(ul.children.length)$("src").classList.remove("hidden")}
+  }catch(e){var c=e&&e.code;ans.textContent=(e&&e.text)||"";showErr(c==="not_granted"?"Je hebt geen toestemming gegeven voor de AI.":c==="rate_limited"?"Te veel verzoeken. Wacht even.":"Er ging iets mis. Probeer opnieuw.");if(!ans.textContent)$("out").classList.add("hidden")}
+  busy=false;$("go").textContent="✨ Help me met mijn huiswerk";ui()};
+
+(async function(){try{var s=await claude.use("sample");if(!s)showErr("De AI is hier niet beschikbaar.");else{sample=s;try{limits=await s.limits()}catch(e){}}}catch(e){showErr("De AI is hier niet beschikbaar.")}ui()})();
+ui();
+})();
+</script>
+</body>
+</html>
